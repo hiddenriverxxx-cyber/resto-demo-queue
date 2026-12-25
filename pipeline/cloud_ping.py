@@ -18,20 +18,26 @@ def call_gemini(prompt):
 
 def send_email(to_addr, subject, text):
     user = os.environ.get("GMAIL_ADDRESS", "").strip()
-    pw = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    pw = "".join(os.environ.get("GMAIL_APP_PASSWORD", "").split())
     if not ("@" in user and pw and pw not in ("TO_BE_FILLED", "<待填写>")):
         return "skipped: GMAIL_ADDRESS / GMAIL_APP_PASSWORD 未填"
+    to_addr = to_addr.strip() or user
     import email.message
     msg = email.message.EmailMessage()
     msg["From"] = user
     msg["To"] = to_addr
     msg["Subject"] = subject
     msg.set_content(text, subtype="plain", charset="utf-8")
-    with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as s:
-        s.ehlo(); s.starttls(context=ssl.create_default_context()); s.ehlo()
-        s.login(user, pw)
-        s.send_message(msg)
-    return "sent"
+    try:
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as s:
+            s.ehlo(); s.starttls(context=ssl.create_default_context()); s.ehlo()
+            s.login(user, pw)
+            s.send_message(msg)
+    except Exception:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=ssl.create_default_context()) as s:
+            s.login(user, pw)
+            s.send_message(msg)
+    return f"sent to {to_addr}"
 
 def main():
     data_dir = pathlib.Path(os.environ.get("DATA_DIR", "data")).resolve()
