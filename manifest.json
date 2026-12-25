@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-25T21:09:28+09:00",
+  "hub": "https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/index.html?sharecode=7ZB5I3GBM5",
+  "handoff": "【今日 Demo 队列】2026-12-25\n共 6 家新开业餐厅的 demo 站已生成，等待审核：\n1. Pho Haus（Laguna Niguel）— 越南菜（Pho / 河粉、越南小吃） — 76分 B\n   Demo: https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/pho-haus/index.html?sharecode=7ZB5I3GBM5\n   联系: Instagram 私信 https://www.instagram.com/pho.haus/\n2. Mievè（Los Angeles (La Brea)）— 披萨 — 76分 B\n   Demo: https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/mieve/index.html?sharecode=7ZB5I3GBM5\n   联系: Instagram 私信 https://www.instagram.com/eat.mieve/\n3. Benny's Cafe（Los Angeles (Eagle Rock)）— 共享厨房 — 74分 B\n   Demo: https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/bennys-cafe/index.html?sharecode=7ZB5I3GBM5\n   联系: Instagram 私信 https://www.instagram.com/bennyscafegp/\n4. Papa Razzi's Pizza（Agoura Hills）— 披萨 — 77分 B\n   Demo: https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/papa-razzis-pizza/index.html?sharecode=7ZB5I3GBM5\n   联系: Instagram 私信 https://www.instagram.com/paparazzispizza/\n5. Dirty Latte Co.（Santa Monica）— 咖啡 — 69分 B\n   Demo: https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/dirty-latte-co/index.html?sharecode=7ZB5I3GBM5\n   联系: 邮箱 mailto:dirtylatteco@gmail.com\n6. Souu LA（Los Angeles (Chinatown)）— 台湾菜 — 74分 B\n   Demo: https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/souu-la/index.html?sharecode=7ZB5I3GBM5\n   联系: Instagram 私信 https://www.instagram.com/eatsouula/\n审核页: https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/index.html?sharecode=7ZB5I3GBM5\n",
+  "demos": [
+    {
+      "slug": "pho-haus",
+      "name": "Pho Haus",
+      "city": "Laguna Niguel",
+      "grade": "B",
+      "score": "76",
+      "demo_url": "https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/pho-haus/index.html?sharecode=7ZB5I3GBM5",
+      "contact_channel": "Instagram 私信",
+      "contact_link": "https://www.instagram.com/pho.haus/"
+    },
+    {
+      "slug": "mieve",
+      "name": "Mievè",
+      "city": "Los Angeles (La Brea)",
+      "grade": "B",
+      "score": "76",
+      "demo_url": "https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/mieve/index.html?sharecode=7ZB5I3GBM5",
+      "contact_channel": "Instagram 私信",
+      "contact_link": "https://www.instagram.com/eat.mieve/"
+    },
+    {
+      "slug": "bennys-cafe",
+      "name": "Benny's Cafe",
+      "city": "Los Angeles (Eagle Rock)",
+      "grade": "B",
+      "score": "74",
+      "demo_url": "https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/bennys-cafe/index.html?sharecode=7ZB5I3GBM5",
+      "contact_channel": "Instagram 私信",
+      "contact_link": "https://www.instagram.com/bennyscafegp/"
+    },
+    {
+      "slug": "papa-razzis-pizza",
+      "name": "Papa Razzi's Pizza",
+      "city": "Agoura Hills",
+      "grade": "B",
+      "score": "77",
+      "demo_url": "https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/papa-razzis-pizza/index.html?sharecode=7ZB5I3GBM5",
+      "contact_channel": "Instagram 私信",
+      "contact_link": "https://www.instagram.com/paparazzispizza/"
+    },
+    {
+      "slug": "dirty-latte-co",
+      "name": "Dirty Latte Co.",
+      "city": "Santa Monica",
+      "grade": "B",
+      "score": "69",
+      "demo_url": "https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/dirty-latte-co/index.html?sharecode=7ZB5I3GBM5",
+      "contact_channel": "邮箱",
+      "contact_link": "mailto:dirtylatteco@gmail.com"
+    },
+    {
+      "slug": "souu-la",
+      "name": "Souu LA",
+      "city": "Los Angeles (Chinatown)",
+      "grade": "B",
+      "score": "74",
+      "demo_url": "https://wbapp-okevs0tmqegomnnjdnnz34.app.workbuddy.cc/sites/souu-la/index.html?sharecode=7ZB5I3GBM5",
+      "contact_channel": "Instagram 私信",
+      "contact_link": "https://www.instagram.com/eatsouula/"
+    }
+  ]
+}

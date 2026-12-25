@@ -1,0 +1,38 @@
+{
+  "photo0.jpg": {
+    "title": "Iced caffe latte in a glass with a black straw",
+    "creator": "Aos.1905",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iced_caffe_latte_in_a_glass_with_a_black_straw.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo1.jpg": {
+    "title": "Mocha and Matcha Latte - Finch 2026-04-29",
+    "creator": "Andy Li",
+    "license": "CC0",
+    "license_version": "",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Mocha_and_Matcha_Latte_-_Finch_2026-04-29.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo3.jpg": {
+    "title": "Espresso Pour",
+    "creator": "Studio 7042",
+    "license": "CC0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://stocksnap.io/photo/espresso-pour-WKJFSH6HRU",
+    "source_name": "Openverse"
+  },
+  "photo2.jpg": {
+    "title": "Tea-coffee and Green tea sets",
+    "creator": "Yoshi Canopus",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tea-coffee_and_Green_tea_sets.jpg",
+    "source_name": "Wikimedia Commons"
+  }
+}

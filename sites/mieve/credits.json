@@ -1,0 +1,41 @@
+{
+  "photo0.jpg": {
+    "title": "Wood fired pizza with meat and cheese",
+    "creator": "ChrisEdwardsCE",
+    "license": "CC0",
+    "license_version": "1.0",
+    "source": "https://wordpress.org/photos/photo/8286329e07/"
+  },
+  "photo1.webp": {
+    "title": "Margherita Pizza",
+    "creator": "Unknown",
+    "license": "CC0",
+    "license_version": "1.0",
+    "source": "https://www.rawpixel.com/image/5916950/margherita-pizza"
+  },
+  "photo2.jpg": {
+    "title": "Sliced Homemade",
+    "creator": "Snapwire",
+    "license": "CC0",
+    "license_version": "1.0",
+    "source": "https://stocksnap.io/photo/sliced-homemade-5BADCUBZS9"
+  },
+  "photo3.jpg": {
+    "title": "Brandy flip in stemmed cocktail glass",
+    "creator": "Ilikefood",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brandy_flip_in_stemmed_cocktail_glass.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo4.jpg": {
+    "title": "Brick-oven-thumbnail",
+    "creator": "Beboplu",
+    "license": "CC0",
+    "license_version": "",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Brick-oven-thumbnail.jpg",
+    "source_name": "Wikimedia Commons"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "photo1.jpg": {
+    "title": "Closeup of a cup of latte art with coffee powder",
+    "creator": "Shixart1985",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Closeup_of_a_cup_of_latte_art_with_coffee_powder.jpg"
+  },
+  "photo2.jpg": {
+    "title": "Egg beans gammon and chips at Stable Yard Hatfield House Hertfordshire England",
+    "creator": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Egg_beans_gammon_and_chips_at_Stable_Yard_Hatfield_House_Hertfordshire_England.jpg"
+  },
+  "photo3.jpg": {
+    "title": "Evil Twin Molotov Cocktail",
+    "creator": "Bernt Rostad",
+    "license": "CC BY",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/67975030@N00/8489483348",
+    "source_name": "Openverse"
+  },
+  "photo0.jpg": {
+    "title": "Coffee Beans",
+    "creator": "Umer Shabib",
+    "license": "CC BY",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/8896706@N05/6149598235",
+    "source_name": "Openverse"
+  },
+  "photo4.jpg": {
+    "title": "Smoked Salmon and Avocado Croissant - Marmalade",
+    "creator": "avlxyz",
+    "license": "CC BY-SA",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/10559879@N00/2570402918",
+    "source_name": "Openverse"
+  }
+}

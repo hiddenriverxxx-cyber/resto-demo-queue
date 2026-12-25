@@ -1,0 +1,38 @@
+{
+  "photo0.jpg": {
+    "title": "Pepperoni Pizza - Pizza e Cucina AUD18 large",
+    "creator": "avlxyz",
+    "license": "CC BY-SA",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/10559879@N00/2738662382",
+    "source_name": "Openverse"
+  },
+  "photo1.jpg": {
+    "title": "CrazyDough's Pizza Slices",
+    "creator": "snowpea&bokchoi",
+    "license": "CC BY",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/28531775@N06/4557499591",
+    "source_name": "Openverse"
+  },
+  "photo2.jpg": {
+    "title": "Vegan Sourdough Pizza Crust (4836153379)",
+    "creator": "Veganbaking.net from USA",
+    "license": "CC BY-SA",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=35716878",
+    "source_name": "Openverse"
+  },
+  "photo4.jpg": {
+    "title": "Margherita pizza on plate",
+    "creator": "Shisma",
+    "license": "CC BY 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Margherita_pizza_on_plate.jpg",
+    "source_name": "Wikimedia Commons"
+  }
+}

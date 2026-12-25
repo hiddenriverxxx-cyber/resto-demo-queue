@@ -1,0 +1,40 @@
+{
+  "photo0.webp": {
+    "title": "Free Pho image",
+    "creator": "Unknown",
+    "license": "CC0",
+    "license_version": "1.0",
+    "source": "https://www.rawpixel.com/image/5906642/photo-image-public-domain-food-free"
+  },
+  "photo2.webp": {
+    "title": "Fresh vegetables for preparing sandwiches",
+    "creator": "Unknown",
+    "license": "CC0",
+    "license_version": "1.0",
+    "source": "https://www.rawpixel.com/image/5974853/fresh-vegetables-for-preparing-sandwiches"
+  },
+  "photo3.jpg": {
+    "title": "Vietnamese Salted Coffee & Xin chao's coconut Coffee - Xin Chao, Eastbourne 2026-08-14",
+    "creator": "Andy Li",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vietnamese_Salted_Coffee_%26_Xin_chao%27s_coconut_Coffee_-_Xin_Chao,_Eastbourne_2026-08-14.jpg"
+  },
+  "photo4.jpg": {
+    "title": "DZ6 0547 A cozy stylish restaurant interior with patterned tile floors warm ambient lighting and large glass w",
+    "creator": "PattayaPatrol",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DZ6_0547_A_cozy_stylish_restaurant_interior_with_patterned_tile_floors_warm_ambient_lighting_and_large_glass_windows_revealing_a_leafy_courtyard_-_diners_enjoy_a_relaxed_meal_in_an_intimate_artfully_designed_space.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo1.jpg": {
+    "title": "Chả giò (Vietnamese Spring Rolls) - 14",
+    "creator": "Satdeep Gill",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ch%E1%BA%A3_gi%C3%B2_(Vietnamese_Spring_Rolls)_-_14.jpg",
+    "source_name": "Wikimedia Commons"
+  }
+}
