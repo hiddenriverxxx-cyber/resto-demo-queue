@@ -70,10 +70,15 @@ def main():
         "这是一次云端底座自检邮件。",
     ]
     body_text = "\n".join(lines)
-    mail_res = send_email(os.environ.get("TO_EMAIL") or os.environ.get("GMAIL_ADDRESS", ""), f"【云端流水线】联调测试 {jst[:10]}", body_text)
+    try:
+        mail_res = send_email(os.environ.get("TO_EMAIL") or os.environ.get("GMAIL_ADDRESS", ""), f"【云端流水线】联调测试 {jst[:10]}", body_text)
+    except Exception as e:
+        mail_res = f"ERROR: {type(e).__name__}: {e}"
     status["email"] = mail_res
     (out_dir / "cloud_ping.json").write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(status, ensure_ascii=False, indent=2))
+    if mail_res.startswith("ERROR:"):
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
