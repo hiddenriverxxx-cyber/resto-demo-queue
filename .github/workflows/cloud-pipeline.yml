@@ -1,0 +1,54 @@
+name: Cloud Pipeline
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+concurrency:
+  group: cloud-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code (public repo)
+        uses: actions/checkout@v4
+
+      - name: Checkout data (private repo)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/resto-leads-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: data
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run cloud ping test
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          DATA_DIR: data
+        run: python3 pipeline/cloud_ping.py
+
+      - name: Commit data back to private repo
+        run: |
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pipeline-state
+          git diff --cached --quiet || git commit -m "cloud ping status"
+          git push
