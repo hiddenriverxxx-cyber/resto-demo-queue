@@ -38,7 +38,7 @@ env:
   LEADS_DIR: data/restaurant-leads
   BUILDER_DATA: data/site-builder
   PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-  GH_REPO: ${{ github.repository_owner }}/resto-leads-data
+  GH_REPO: ${{ github.repository }}
   GH_TOKEN: ${{ github.token }}
   STAGE: ${{ github.event.inputs.stage || 'all' }}
   BUILD_LIMIT: ${{ github.event.inputs.build_limit || '3' }}
