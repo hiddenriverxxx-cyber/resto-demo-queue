@@ -1,11 +1,30 @@
 name: Cloud Pipeline
+
+# 全自动流水线（预算 0，全部跑在 GitHub Actions 免费额度内）：
+#   ① 找店筛选 leads.py  → ② 建站 build.py  → ③ 审核 + 发布到 gh-pages + 邮件日报 review.py
+# 每天 07:30 JST 自动跑一次（cron 是 UTC，22:30 UTC = 次日 07:30 JST；实际可能延迟 5–20 分钟）。
+# 也可以手动触发：Actions → Cloud Pipeline → Run workflow，选 stage。
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'pipeline/**'
-      - '.github/workflows/**'
+  schedule:
+    - cron: '30 22 * * *'
   workflow_dispatch:
+    inputs:
+      stage:
+        description: '跑哪一段：all（三阶段全跑）/ leads / build / review / ping'
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - leads
+          - build
+          - review
+          - ping
+      build_limit:
+        description: '建站家数上限（默认 3）'
+        required: false
+        default: '3'
+        type: string
 
 concurrency:
   group: cloud-pipeline
@@ -14,10 +33,20 @@ concurrency:
 permissions:
   contents: write
 
+env:
+  DATA_DIR: data
+  LEADS_DIR: data/restaurant-leads
+  BUILDER_DATA: data/site-builder
+  PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+  GH_REPO: ${{ github.repository_owner }}/resto-leads-data
+  GH_TOKEN: ${{ github.token }}
+  STAGE: ${{ github.event.inputs.stage || 'all' }}
+  BUILD_LIMIT: ${{ github.event.inputs.build_limit || '3' }}
+
 jobs:
-  ping:
+  pipeline:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 90
     steps:
       - name: Checkout code (public repo)
         uses: actions/checkout@v4
@@ -34,21 +63,103 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run cloud ping test
+      - name: Install Python deps
+        run: python3 -m pip install --quiet openpyxl
+
+      - name: Setup Node (for look.mjs screenshot check)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup headless Chrome wrapper
+        run: |
+          CHROME=""
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$c" >/dev/null 2>&1; then CHROME="$(command -v "$c")"; break; fi
+          done
+          if [ -n "$CHROME" ]; then
+            WRAP="$RUNNER_TEMP/chrome-wrap.sh"
+            printf '#!/bin/sh\nexec "%s" --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-software-rasterizer "$@"\n' "$CHROME" > "$WRAP"
+            chmod +x "$WRAP"
+            echo "CHROME_PATH=$WRAP" >> "$GITHUB_ENV"
+            echo "chrome ok: $CHROME"
+          else
+            echo "CHROME_PATH=" >> "$GITHUB_ENV"
+            echo "chrome not found — screenshot step will be skipped, photo checks still run"
+          fi
+
+      # ── 自检（只检查 Gemini / Gmail / 数据仓库读写） ──
+      - name: Stage — ping (self test)
+        if: ${{ env.STAGE == 'ping' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           TO_EMAIL: ${{ secrets.TO_EMAIL }}
-          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-          DATA_DIR: data
-        run: python3 pipeline/cloud_ping.py
+        run: python3 -u pipeline/cloud_ping.py
 
+      # ── ① 找店筛选 ──
+      - name: Stage — leads (find + score new restaurants)
+        id: leads
+        if: ${{ env.STAGE == 'all' || env.STAGE == 'leads' }}
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 -u pipeline/leads.py
+
+      # ── ② 建站（选店 → 文案 → 抓图 → 渲染 → 截图自检） ──
+      - name: Stage — build (make demo sites)
+        id: build
+        if: ${{ env.STAGE == 'all' || env.STAGE == 'build' }}
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 -u pipeline/build.py
+
+      # ── ③ 审核 + 发布 gh-pages + 日报 + 邮件 ──
+      - name: Stage — review (QA + publish + email)
+        id: review
+        if: ${{ env.STAGE == 'all' || env.STAGE == 'review' }}
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
+        run: python3 -u pipeline/review.py
+
+      # ── 把数据写回私有仓库（即使前面某阶段失败也要落盘，方便排查） ──
       - name: Commit data back to private repo
+        if: always()
         run: |
           cd data
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add pipeline-state
-          git diff --cached --quiet || git commit -m "cloud ping status"
-          git push
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no data changes"
+            exit 0
+          fi
+          git commit -m "pipeline run ${STAGE} $(TZ=Asia/Tokyo date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin HEAD && git push && exit 0
+            echo "push retry $i ..."
+            sleep 5
+          done
+          echo "failed to push data"
+          exit 1
+
+      # ── 汇总各阶段结果：有失败就让本次 run 标红，GitHub 会发失败通知邮件 ──
+      - name: Summarize stage results
+        if: always()
+        env:
+          LEADS_OUTCOME: ${{ steps.leads.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          REVIEW_OUTCOME: ${{ steps.review.outcome }}
+        run: |
+          echo "stage=${STAGE}"
+          echo "leads=${LEADS_OUTCOME:-skipped} build=${BUILD_OUTCOME:-skipped} review=${REVIEW_OUTCOME:-skipped}"
+          if [ "$LEADS_OUTCOME" = "failure" ] || [ "$BUILD_OUTCOME" = "failure" ] || [ "$REVIEW_OUTCOME" = "failure" ]; then
+            echo "one or more stages failed — see logs above"
+            exit 1
+          fi
