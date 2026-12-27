@@ -1,0 +1,47 @@
+{
+  "photo0.jpg": {
+    "title": "breakfast burrito",
+    "creator": "jeffreyw",
+    "license": "CC BY",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/7927684@N03/5154503479",
+    "source_name": "Openverse"
+  },
+  "photo1.jpg": {
+    "title": "Liquor ice cream sandwich",
+    "creator": "star5112",
+    "license": "CC BY-SA",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/24509941@N00/392687396",
+    "source_name": "Openverse"
+  },
+  "photo2.webp": {
+    "title": "Macro view iced coffee cup",
+    "creator": "Unknown",
+    "license": "CC0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.rawpixel.com/image/3298476/free-photo-image-cold-coffee-sweet-tea-accessory",
+    "source_name": "Openverse"
+  },
+  "photo3.jpg": {
+    "title": "Woman enjoying aroma of freshly brewed coffee",
+    "creator": "Shixart1985",
+    "license": "CC BY",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=191947103",
+    "source_name": "Openverse"
+  },
+  "photo4.jpg": {
+    "title": "Breakfast burritos",
+    "creator": "jeffreyw",
+    "license": "CC BY",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=23107578",
+    "source_name": "Openverse"
+  }
+}
