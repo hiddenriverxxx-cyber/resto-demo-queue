@@ -443,7 +443,11 @@ def append_daily_report(today_s, published, held_today, log=print):
         rep.parent.mkdir(parents=True, exist_ok=True)
         rep.write_text(f"# 洛杉矶/橙县新开业餐厅线索日报 · {today_s}\n\n> 今日筛选阶段未产出日报（仅审核阶段运行）。\n", encoding="utf-8")
     txt = rep.read_text(encoding="utf-8")
-    if "## 今日 Demo 站" in txt:
+    has_section = "## 今日 Demo 站" in txt
+    # 同一天重复运行 review（例如手动补跑发布）且本次没有新通过/新扣下 → 保留已有段落，避免把今天的结果覆盖成「无」
+    if has_section and not published and not held_today:
+        return
+    if has_section:
         txt = txt.split("## 今日 Demo 站")[0].rstrip() + "\n"
     lines = ["", "---", "", "## 今日 Demo 站", ""]
     if published:
@@ -589,10 +593,40 @@ def main():
         if pub_dir and pub_dir.exists():
             shutil.rmtree(pub_dir, ignore_errors=True)
 
+    # 今日扣下：本次新扣下的 + 今天早先运行已记录在 held.json 里的（补跑时不丢）
+    held_for_report = list(held_today)
+    seen_held = {h["slug"] for h in held_for_report}
+    for k, v in held.items():
+        if isinstance(v, dict) and v.get("date") == today_s and k not in seen_held:
+            held_for_report.append({"slug": k, "name": v.get("name", k), "issues": v.get("issues") or [v.get("reason", "")]})
+
+    # 今日通过：本次新通过的 + 今天早先运行记录（review_last.json）里的
+    last_path = STATE_DIR / "review_last.json"
+    prev_passed, prev_held = [], []
+    if last_path.exists():
+        try:
+            lj0 = json.loads(last_path.read_text(encoding="utf-8"))
+            if lj0.get("date") == today_s:
+                prev_passed = lj0.get("passed_today") or []
+                prev_held = lj0.get("held_today") or []
+        except Exception:
+            pass
+    passed_for_report = list(passed_today)
+    seen_passed = {p["slug"] for p in passed_for_report}
+    for p in prev_passed:
+        if p.get("slug") not in seen_passed:
+            passed_for_report.append(p)
+            seen_passed.add(p.get("slug"))
+    seen_held = {h["slug"] for h in held_for_report}
+    for h in prev_held:
+        if h.get("slug") not in seen_held:
+            held_for_report.append(h)
+            seen_held.add(h.get("slug"))
+
     # 追加日报「今日 Demo 站」
-    published_rows = [r for r in approved if r["slug"] in {p["slug"] for p in passed_today}] or approved
-    # 日报里列今日通过/上线的（若今日无新审核通过，则列出当前在线的全部）
-    append_daily_report(today_s, published_rows if passed_today else [], held_today)
+    passed_slugs = {p["slug"] for p in passed_for_report}
+    published_rows = [r for r in approved if r["slug"] in passed_slugs]
+    append_daily_report(today_s, published_rows, held_for_report)
 
     # 邮件
     leads_sum = None
@@ -606,13 +640,13 @@ def main():
             pass
     email_res = ""
     try:
-        email_res = send_report_email(today_s, master, published_rows if passed_today else approved, held_today, [r for r in sites], leads_sum)
+        email_res = send_report_email(today_s, master, published_rows if passed_for_report else approved, held_for_report, [r for r in sites], leads_sum)
     except Exception as e:  # noqa: BLE001
         email_res = f"ERROR: {type(e).__name__}: {e}"
     print(f"[email] {email_res}")
 
     review_state = {"date": today_s, "generated_at": now_jst().isoformat(timespec="seconds"), "pending": len(pending),
-                    "passed_today": passed_today, "held_today": held_today, "published_total": len(approved),
+                    "passed_today": passed_for_report, "held_today": held_for_report, "published_total": len(approved),
                     "publish": pub_result, "email": email_res}
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     (STATE_DIR / "review_last.json").write_text(json.dumps(review_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
