@@ -1,0 +1,47 @@
+{
+  "photo0.jpg": {
+    "title": "Handmade Chicken Shawarma Wrap - Lavash",
+    "creator": "Andy Li",
+    "license": "CC0",
+    "license_version": "",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Handmade_Chicken_Shawarma_Wrap_-_Lavash.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo1.jpg": {
+    "title": "Lavash Bread",
+    "creator": "Shams948",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lavash_Bread.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo2.jpg": {
+    "title": "Du hummus au Kotopo",
+    "creator": "Benoît Prieur",
+    "license": "CC0",
+    "license_version": "",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Du_hummus_au_Kotopo.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo3.jpg": {
+    "title": "Pita Paneer Sandwich (3649500472)",
+    "creator": "Vegan Feast Catering",
+    "license": "CC BY 2.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pita_Paneer_Sandwich_(3649500472).jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo4.jpg": {
+    "title": "Dinner plate with grilled meat avocado and red wine",
+    "creator": "Shixart1985",
+    "license": "CC BY 2.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dinner_plate_with_grilled_meat_avocado_and_red_wine.jpg",
+    "source_name": "Wikimedia Commons"
+  }
+}
