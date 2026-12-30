@@ -1,0 +1,47 @@
+{
+  "photo0.jpg": {
+    "title": "Croissant In Austria",
+    "creator": "בר",
+    "license": "CC BY-SA 3.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissant_In_Austria.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo1.jpg": {
+    "title": "Fruit Danish - Trading Post Coffee Roasters 2025-10-26",
+    "creator": "Andy Li",
+    "license": "CC0",
+    "license_version": "",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Fruit_Danish_-_Trading_Post_Coffee_Roasters_2025-10-26.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo2.jpg": {
+    "title": "Iced caffe latte in a glass with a black straw",
+    "creator": "Aos.1905",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iced_caffe_latte_in_a_glass_with_a_black_straw.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo4.webp": {
+    "title": "Sourdough Bread Loaf",
+    "creator": "Unknown",
+    "license": "CC0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.rawpixel.com/image/5969750/sourdough-bread-loaf",
+    "source_name": "Openverse"
+  },
+  "photo3.jpg": {
+    "title": "Espresso Preparation Step",
+    "creator": "Raminagrobis",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Espresso_Preparation_Step.jpg",
+    "source_name": "Wikimedia Commons"
+  }
+}

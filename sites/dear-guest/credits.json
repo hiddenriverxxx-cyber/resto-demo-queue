@@ -1,0 +1,47 @@
+{
+  "photo0.jpg": {
+    "title": "Croissant In Austria",
+    "creator": "בר",
+    "license": "CC BY-SA 3.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissant_In_Austria.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo1.jpg": {
+    "title": "Danish - 29785349265",
+    "creator": "Pasi Mammela",
+    "license": "CC BY-SA 2.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Danish_-_29785349265.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo2.jpg": {
+    "title": "Iced caffe latte in a glass with a black straw",
+    "creator": "Aos.1905",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iced_caffe_latte_in_a_glass_with_a_black_straw.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo3.jpg": {
+    "title": "Nine-Grain Sourdough Bread - HMM - Explored 22 Aug 2017 - Flickr - Thad Zajdowicz",
+    "creator": "Thad Zajdowicz from Altadena, California, USA",
+    "license": "CC BY 2.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nine-Grain_Sourdough_Bread_-_HMM_-_Explored_22_Aug_2017_-_Flickr_-_Thad_Zajdowicz.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo4.jpg": {
+    "title": "Espresso Preparation Step",
+    "creator": "Raminagrobis",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Espresso_Preparation_Step.jpg",
+    "source_name": "Wikimedia Commons"
+  }
+}
