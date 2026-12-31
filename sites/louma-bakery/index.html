@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo preview · Louma Bakery — Santa Monica, California · Lebanese Bakery</title>
+<meta name="description" content="A newly opened bakery located on Wilshire Boulevard in Santa Monica, featuring Lebanese-inspired pastries and sandwiches.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<meta name="site-kind" content="other">
+<style>
+:root{--bg:#f4f1ea;--ink:#26221d;--muted:#6f665c;--accent:#3f5a44;--accent-ink:#ffffff;--line:#e0dacd;--card:#fbf9f4;--max:1180px;--pad:clamp(20px,4vw,48px);--section:clamp(80px,9vw,136px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:4px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* demo banner + header (one sticky stack) */
+.top-fixed{position:sticky;top:0;z-index:40}
+.demo-bar{background:#14110d;color:#fff;padding:9px var(--pad);font-size:13px;line-height:1.45}
+.demo-bar-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
+.demo-tag{flex:none;background:#ffd23f;color:#14110d;font-size:11px;font-weight:800;letter-spacing:.14em;padding:2px 8px;border-radius:3px}
+.demo-bar strong{font-weight:700}
+.site-head{background:var(--bg);border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:112px}
+.head-inner{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.01em;text-decoration:none}
+.nav{display:flex;gap:26px;font-size:14px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.head-cta{font-size:14px;font-weight:650;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;min-height:min(88svh,840px);display:flex;align-items:flex-end;overflow:hidden;background:var(--ink);color:#fff}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,10,.10) 0%,rgba(8,14,10,.30) 42%,rgba(8,14,10,.84) 100%)}
+.hero-inner{position:relative;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(44px,6vw,84px)}
+.hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:650;line-height:1.04;letter-spacing:-.025em;max-width:620px;text-wrap:balance;margin-bottom:18px}
+.hero-lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;max-width:46ch;color:rgba(255,255,255,.9);margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:4px;font-size:15px;font-weight:650;text-decoration:none;letter-spacing:.005em;transition:background-color .18s ease,color .18s ease,border-color .18s ease,filter .18s ease}
+.btn-solid{background:var(--accent);color:var(--accent-ink)}
+.btn-solid:hover{filter:brightness(.92)}
+.btn-ghost{border:1px solid rgba(255,255,255,.72);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-line{border:1px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+
+/* photo caption under hero */
+.photo-note{background:var(--card);border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--muted);padding:10px var(--pad);text-align:center}
+.ill{color:var(--ink);font-weight:650}
+
+/* visit strip */
+.visit-strip{border-bottom:1px solid var(--line)}
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px 28px;padding-top:34px;padding-bottom:34px}
+.visit-cell .label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.visit-cell .value{font-size:15px;line-height:1.5}
+.visit-cell a{text-decoration:none;border-bottom:1px solid var(--line)}
+.visit-cell a:hover{border-color:var(--ink)}
+
+/* bands */
+.band{padding-top:var(--section);padding-bottom:var(--section)}
+.band-tint{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:650;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.section-lead{margin-top:14px;font-size:17px;line-height:1.55;color:var(--muted);max-width:56ch}
+.section-head{max-width:660px;margin-bottom:clamp(32px,4vw,52px)}
+
+/* menu */
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:start}
+.menu-list{border-top:1px solid var(--line)}
+.dish{display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.dish-tag{font-size:13px;color:var(--accent);font-weight:650;line-height:1.5;padding-top:4px}
+.dish h3{font-size:21px;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin-bottom:6px}
+.dish-desc{font-size:15px;line-height:1.55;color:var(--muted);max-width:52ch}
+
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px)}
+.shot{margin:0}
+.shot:nth-child(1){grid-column:span 7}
+.shot:nth-child(2){grid-column:span 5}
+.shot:nth-child(3){grid-column:4 / span 7}
+.shot img{width:100%;height:auto;object-fit:cover;border-radius:4px;background:var(--line)}
+.shot:nth-child(1) img,.shot:nth-child(3) img{aspect-ratio:3/2}
+.shot:nth-child(2) img{aspect-ratio:4/5}
+.shot figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,88px);align-items:center}
+.story-copy h2{margin-bottom:22px}
+.story-p{font-size:18px;line-height:1.65;max-width:56ch}
+.story-p + .story-p{margin-top:16px}
+.story-fig{margin:0}
+.story-fig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--line)}
+.story-fig figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* closing */
+.closing{background:var(--ink);color:var(--bg);padding-top:clamp(72px,8vw,120px);padding-bottom:clamp(72px,8vw,120px)}
+.closing-inner{display:grid;grid-template-columns:1.2fr minmax(0,.8fr);gap:clamp(32px,5vw,72px);align-items:end}
+.closing h2{color:var(--bg);margin-bottom:18px}
+.closing-address{font-size:18px;line-height:1.5;max-width:30ch;color:var(--bg);opacity:.88}
+.closing-hours{margin-top:10px;font-size:15px;color:var(--bg);opacity:.7}
+.closing-actions{display:flex;flex-direction:column;gap:12px}
+.closing .btn-solid{background:var(--bg);color:var(--ink)}
+.closing .btn-solid:hover{filter:none;opacity:.9}
+.closing .btn-line{border-color:var(--bg);color:var(--bg);opacity:.85}
+.closing .btn-line:hover{background:var(--bg);color:var(--ink);opacity:1}
+.closing a:focus-visible{outline-color:var(--bg)}
+
+/* footer */
+footer{padding-top:44px;padding-bottom:56px;font-size:13px;line-height:1.7;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+.foot-grid strong{color:var(--ink)}
+.foot-note p + p{margin-top:10px}
+footer a{color:var(--muted)}
+.credits{margin-top:16px}
+.credits p{margin-bottom:6px}
+.credits ul{list-style:none;padding:0;margin:0}
+.credits li{margin-bottom:4px}
+.credits li::before{content:"— ";color:var(--muted)}
+
+/* motion: quiet rise, only when script is on and motion is allowed */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+
+@media(max-width:920px){
+  .split,.story-grid,.closing-inner,.foot-grid{grid-template-columns:1fr}
+  .closing-actions{flex-direction:row;flex-wrap:wrap;align-items:center}
+}
+@media(max-width:760px){
+  .nav{display:none}
+  .hero{min-height:82svh}
+  .gallery-grid{grid-template-columns:1fr}
+  .shot:nth-child(n){grid-column:1 / -1}
+  .dish{grid-template-columns:1fr;gap:6px}
+  .dish-tag{padding-top:0}
+}
+@media(max-width:520px){
+  .closing-actions{flex-direction:column;align-items:stretch}
+}
+@media(max-width:360px){
+  .hero h1{font-size:31px}
+  h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top-fixed">
+<div class="demo-bar" role="note" aria-label="Demo notice">
+  <div class="demo-bar-inner">
+    <span class="demo-tag">DEMO</span>
+    <span><strong>Unofficial design mock-up</strong> — not the real website of Louma Bakery, and not affiliated with or endorsed by the restaurant. Menu, hours and photos are placeholders.</span>
+  </div>
+</div>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#top">Louma Bakery</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#story">Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="head-cta" href="https://www.instagram.com/loumabakery/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</header>
+</div>
+
+<main id="main">
+<section class="hero" id="top">
+  <img class="hero-photo" src="assets/photo0.jpg" alt="Illustrative photo: Nine-Grain Sourdough Bread - HMM - Explored 22 Aug 2017 - Flickr - Thad Zajdowicz — not Louma Bakery">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <h1>Louma Bakery in Santa Monica</h1>
+    <p class="hero-lead">A newly opened bakery located on Wilshire Boulevard in Santa Monica, featuring Lebanese-inspired pastries and sandwiches.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=Louma+Bakery%2C+3223+Wilshire+Blvd%2C+Santa+Monica%2C+CA+90403" target="_blank" rel="noopener">Open in Google Maps</a>
+      <a class="btn btn-ghost" href="#menu">See sample menu</a>
+    </div>
+  </div>
+</section>
+<p class="photo-note"><span class="ill">Illustrative photo — not of this restaurant.</span> Nine-Grain Sourdough Bread - HMM - Explored 22 Aug 2017 - Flickr - Thad Zajdowicz by Thad Zajdowicz from Altadena, California, USA (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="license noopener">CC BY 2.0</a>)</p>
+
+<section class="visit-strip" id="visit" aria-label="Visit information">
+  <div class="wrap visit-grid">
+    <div class="visit-cell"><span class="label">Address</span><p class="value">3223 Wilshire Blvd, Santa Monica, CA 90403</p></div>
+    
+    <div class="visit-cell"><span class="label">Hours</span><p class="value">Hours not confirmed — check Instagram before you go</p></div>
+    <div class="visit-cell"><span class="label">Status</span><p class="value">Newly opened · hours unconfirmed</p></div>
+    <div class="visit-cell"><span class="label">Instagram</span><p class="value"><a href="https://www.instagram.com/loumabakery/" target="_blank" rel="noopener">@loumabakery</a></p></div>
+  </div>
+</section>
+
+<section class="band" id="menu">
+  <div class="wrap split reveal">
+    <div class="split-head">
+      <h2>A sample menu</h2>
+      <p class="section-lead">Placeholder dishes for preview only — your real menu, prices and photos drop straight in.</p>
+    </div>
+    <div class="menu-list">
+      <article class="dish"><p class="dish-tag">Sample · Pastry</p><div><h3>House Croissant</h3><p class="dish-desc">Placeholder for a baked specialty — swap in your real menu.</p></div></article><article class="dish"><p class="dish-tag">Sample · Sandwich</p><div><h3>Signature Sandwich</h3><p class="dish-desc">Placeholder for a savory item — swap in your real menu.</p></div></article><article class="dish"><p class="dish-tag">Sample · Sweet</p><div><h3>Daily Pastry</h3><p class="dish-desc">Placeholder for a sweet offering — swap in your real menu.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tint" id="gallery" >
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>A look at the dishes</h2>
+      <p class="section-lead">Illustrative photos of the kind of food Louma Bakery serves — not photos taken at the restaurant.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <figure class="shot"><img src="assets/photo2.jpg" alt="Illustrative photo: 2018-12-20-Turkish pastry with cream filling-1246 — not Louma Bakery" loading="lazy"><figcaption><span class="ill">Illustrative photo — not of this restaurant.</span> 2018-12-20-Turkish pastry with cream filling-1246 by Superbass (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="license noopener">CC BY-SA 4.0</a>)</figcaption></figure><figure class="shot"><img src="assets/photo3.jpg" alt="Illustrative photo: Croissant In Austria — not Louma Bakery" loading="lazy"><figcaption><span class="ill">Illustrative photo — not of this restaurant.</span> Croissant In Austria by בר (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener">CC BY-SA 3.0</a>)</figcaption></figure><figure class="shot"><img src="assets/photo4.jpg" alt="Illustrative photo: Home made sour dough bread — not Louma Bakery" loading="lazy"><figcaption><span class="ill">Illustrative photo — not of this restaurant.</span> Home made sour dough bread by Tomascastelazo (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="license noopener">CC BY-SA 4.0</a>)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap story-grid reveal">
+    <div class="story-copy">
+      <h2>A New Bakery on Wilshire Boulevard</h2>
+      <p class="story-p">Louma Bakery operates at 3223 Wilshire Blvd in Santa Monica, California, offering Lebanese-inspired baked goods such as za&#x27;atar croissants and kaak sandwiches.</p><p class="story-p">Specific operating hours have not been publicly confirmed at this time, and visitors should check official social media channels for the most current schedule.</p>
+    </div>
+    <figure class="story-fig"><img src="assets/photo1.jpg" alt="Illustrative photo: Kernerugbrød med sesam 03 — not Louma Bakery" loading="lazy"><figcaption><span class="ill">Illustrative photo — not of this restaurant.</span> Kernerugbrød med sesam 03 by RhinoMind (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="license noopener">CC BY-SA 4.0</a>)</figcaption></figure>
+  </div>
+</section>
+
+<section class="closing" id="come-by">
+  <div class="wrap closing-inner reveal">
+    <div>
+      <h2>Come by.</h2>
+      <p class="closing-address">3223 Wilshire Blvd, Santa Monica, CA 90403</p>
+      <p class="closing-hours">Hours not confirmed — check Instagram before you go</p>
+    </div>
+    <div class="closing-actions">
+      <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=Louma+Bakery%2C+3223+Wilshire+Blvd%2C+Santa+Monica%2C+CA+90403" target="_blank" rel="noopener">Open in Google Maps</a>
+      <a class="btn btn-line" href="https://www.instagram.com/loumabakery/" target="_blank" rel="noopener">See @loumabakery on Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong>Louma Bakery</strong><br>3223 Wilshire Blvd, Santa Monica, CA 90403</p>
+      <p><a href="https://www.instagram.com/loumabakery/" target="_blank" rel="noopener">@loumabakery</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Louma+Bakery%2C+3223+Wilshire+Blvd%2C+Santa+Monica%2C+CA+90403" target="_blank" rel="noopener">Google Maps</a></p>
+    </div>
+    <div class="foot-note">
+      <p><strong>Demo preview — not the official website.</strong> This page is an independent design concept about Louma Bakery. It is not affiliated with, endorsed by, or authorised by the restaurant. Dishes marked “Sample” are placeholders and opening hours are unconfirmed. All photos are licensed illustrative stand-ins — not photos of this restaurant.</p>
+      <p>The restaurant name, address and social links shown here are public information, included only to describe the business this concept is about. All trademarks and brand names belong to their respective owners.</p>
+      <div class="credits"><p><strong>Photo credits.</strong> Licensed stock images, resized or cropped for this layout — not photos of the restaurant.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Nine-Grain_Sourdough_Bread_-_HMM_-_Explored_22_Aug_2017_-_Flickr_-_Thad_Zajdowicz.jpg" target="_blank" rel="noopener">Nine-Grain Sourdough Bread - HMM - Explored 22 Aug 2017 - Flickr - Thad Zajdowicz</a> by Thad Zajdowicz from Altadena, California, USA — <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="license noopener">CC BY 2.0</a> (Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/File:Kernerugbr%C3%B8d_med_sesam_03.jpg" target="_blank" rel="noopener">Kernerugbrød med sesam 03</a> by RhinoMind — <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="license noopener">CC BY-SA 4.0</a> (Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/File:2018-12-20-Turkish_pastry_with_cream_filling-1246.jpg" target="_blank" rel="noopener">2018-12-20-Turkish pastry with cream filling-1246</a> by Superbass — <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="license noopener">CC BY-SA 4.0</a> (Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/File:Croissant_In_Austria.jpg" target="_blank" rel="noopener">Croissant In Austria</a> by בר — <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener">CC BY-SA 3.0</a> (Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg" target="_blank" rel="noopener">Home made sour dough bread</a> by Tomascastelazo — <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="license noopener">CC BY-SA 4.0</a> (Wikimedia Commons)</li></ul></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
