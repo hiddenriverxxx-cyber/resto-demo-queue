@@ -1,0 +1,47 @@
+{
+  "photo0.webp": {
+    "title": "Sourdough Bread Loaf",
+    "creator": "Unknown",
+    "license": "CC0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.rawpixel.com/image/5969750/sourdough-bread-loaf",
+    "source_name": "Openverse"
+  },
+  "photo4.jpg": {
+    "title": "Paratha is a dough fried flatbread native to India and Pakistan",
+    "creator": "Shahzaib Damn Cruze",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paratha_is_a_dough_fried_flatbread_native_to_India_and_Pakistan.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo1.jpg": {
+    "title": "Croissant In Austria",
+    "creator": "בר",
+    "license": "CC BY-SA 3.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissant_In_Austria.jpg",
+    "source_name": "Wikimedia Commons"
+  },
+  "photo2.jpg": {
+    "title": "Vegan Pumpkin Cinnamon rolls",
+    "creator": "Veganbaking.net",
+    "license": "CC BY-SA",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/31104779@N02/5159613455",
+    "source_name": "Openverse"
+  },
+  "photo3.jpg": {
+    "title": "Baguettes d'épi",
+    "creator": "Boulanger: Nat / Photographer: Nat",
+    "license": "CC BY-SA 4.0",
+    "license_version": "",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baguettes_d%27%C3%A9pi.jpg",
+    "source_name": "Wikimedia Commons"
+  }
+}
