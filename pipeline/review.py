@@ -434,6 +434,12 @@ def build_publish_dir(approved_rows, content_path, today_s):
         src = BUILDER_DATA / "dist" / "sites" / r["slug"]
         if src.exists():
             shutil.copytree(src, pub / "sites" / r["slug"], dirs_exist_ok=True)
+    # 访问统计：给每个已发布 demo 注入 GoatCounter（模板已含时不重复注入）
+    snippet = '<script data-goatcounter="https://johanna.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+    for page in (pub / "sites").glob("*/index.html"):
+        html = page.read_text(encoding="utf-8", errors="ignore")
+        if "goatcounter" not in html and "</body>" in html:
+            page.write_text(html.replace("</body>", snippet + "\n</body>", 1), encoding="utf-8")
     return pub
 
 
